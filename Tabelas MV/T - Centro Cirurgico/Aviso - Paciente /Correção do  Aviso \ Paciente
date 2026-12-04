@@ -1,0 +1,34 @@
+-- 1. Validar antes (SELECT corrigido)
+
+SELECT *
+  FROM dbamv.aviso_cirurgia
+ WHERE cd_paciente       = 351034
+   AND cd_atendimento    = 1245939
+   AND cd_aviso_cirurgia = 65661;
+
+
+-- 2. UPDATE
+
+UPDATE dbamv.aviso_cirurgia
+   SET cd_paciente    = 351034,
+       cd_atendimento = 1245939
+ WHERE cd_aviso_cirurgia = 65661;
+
+
+-- 3. Conferir e confirmar
+
+-- Deve retornar exatamente 1 linha afetada
+SELECT *
+  FROM dbamv.aviso_cirurgia
+ WHERE cd_aviso_cirurgia = 65661;
+
+COMMIT;
+
+-- Em caso de erro: ROLLBACK;
+-- Observações
+-- Triggers: valide o status das triggers da tabela antes de executar.
+
+SELECT trigger_name, status
+  FROM all_triggers
+ WHERE table_owner = 'DBAMV'
+   AND table_name  = 'AVISO_CIRURGIA';  
